@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects — Martha Wanjiku Kanogo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #111;
+      --border: #1e1e1e;
+      --accent: #e8ff47;
+      --accent2: #ff6b35;
+      --text: #ece9e0;
+      --muted: #666;
+      --white: #fff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: left 0.12s ease, top 0.12s ease;
+      opacity: 0.5;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+    }
+
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 160px 48px 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header .label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .page-header h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-style: italic;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 0.95;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .page-header p {
+      margin-top: 28px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.7;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    /* PROJECTS */
+    .projects-wrap {
+      padding: 80px 48px 100px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 32px;
+      align-items: start;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.25s;
+    }
+
+    .project-row:first-child { border-top: 1px solid var(--border); }
+
+    .project-row:hover .p-title { color: var(--accent); }
+
+    .p-index {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      padding-top: 8px;
+    }
+
+    .p-body .p-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--white);
+      margin-bottom: 10px;
+      transition: color 0.2s;
+      line-height: 1.1;
+    }
+
+    .p-body .p-desc {
+      font-size: 0.87rem;
+      color: #777;
+      line-height: 1.7;
+      max-width: 580px;
+      margin-bottom: 16px;
+    }
+
+    .p-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .p-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 2px;
+    }
+
+    .p-action {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+      padding-top: 6px;
+    }
+
+    .p-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-decoration: none;
+      text-transform: uppercase;
+      border: 1px solid var(--accent);
+      padding: 8px 16px;
+      border-radius: 3px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .p-link:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .p-status {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #3a3;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer .f-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--white);
+    }
+
+    footer .f-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    footer .f-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer .f-links a:hover { color: var(--accent); }
+
+    footer .f-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .page-header { padding: 120px 24px 60px; }
+      .projects-wrap { padding: 40px 24px 80px; }
+      .project-row { grid-template-columns: 1fr; gap: 16px; }
+      .p-index { display: none; }
+      .p-action { align-items: flex-start; }
+      footer { padding: 32px 24px; }
+      .nav-links { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">mskanogo</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="resume.html">Resume</a></li>
+    <li><a href="https://github.com/mskanogo" target="_blank">GitHub ↗</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <p class="label">All work</p>
+  <h1>Projects</h1>
+  <p>A collection of software projects — from web apps to infrastructure automation. All code lives on GitHub.</p>
+</div>
+
+<div class="projects-wrap">
+
+  <div class="project-row reveal">
+    <div class="p-index">01</div>
+    <div class="p-body">
+      <h2 class="p-title">Student Finance Tracker</h2>
+      <p class="p-desc">A personal finance web app built for students to track income, expenses, and savings goals. Features clean data visualizations and a simple budgeting interface designed for low-data environments.</p>
+      <div class="p-tags">
+        <span class="p-tag">Python</span>
+        <span class="p-tag">JavaScript</span>
+        <span class="p-tag">HTML</span>
+        <span class="p-tag">CSS</span>
+      </div>
+    </div>
+    <div class="p-action">
+      <a href="https://github.com/mskanogo" target="_blank" class="p-link">↗ GitHub</a>
+      <span class="p-status">Active</span>
+    </div>
+  </div>
+
+  <div class="project-row reveal">
+    <div class="p-index">02</div>
+    <div class="p-body">
+      <h2 class="p-title">Study Reminder App</h2>
+      <p class="p-desc">A productivity app that helps students schedule and track study sessions with smart reminders and progress tracking. Built with a focus on simplicity and offline-first functionality.</p>
+      <div class="p-tags">
+        <span class="p-tag">Python</span>
+        <span class="p-tag">Bash</span>
+        <span class="p-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="p-action">
+      <a href="https://github.com/mskanogo" target="_blank" class="p-link">↗ GitHub</a>
+      <span class="p-status">Active</span>
+    </div>
+  </div>
+
+  <div class="project-row reveal">
+    <div class="p-index">03</div>
+    <div class="p-body">
+      <h2 class="p-title">Web Infrastructure — Load Balancer</h2>
+      <p class="p-desc">Configured a redundant Nginx web server stack behind an HAProxy load balancer using round-robin distribution. Automated provisioning with Bash scripts that configure fresh Ubuntu servers with custom HTTP response headers.</p>
+      <div class="p-tags">
+        <span class="p-tag">Bash</span>
+        <span class="p-tag">Nginx</span>
+        <span class="p-tag">HAProxy</span>
+        <span class="p-tag">Linux</span>
+        <span class="p-tag">DevOps</span>
+      </div>
+    </div>
+    <div class="p-action">
+      <a href="https://github.com/mskanogo/alu-system_engineering-devops" target="_blank" class="p-link">↗ GitHub</a>
+      <span class="p-status">Active</span>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span class="f-name">Martha Wanjiku Kanogo</span>
+  <div class="f-links">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="resume.html">Resume</a>
+    <a href="https://github.com/mskanogo" target="_blank">GitHub</a>
+  </div>
+  <span class="f-copy">© 2025 mskanogo</span>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
