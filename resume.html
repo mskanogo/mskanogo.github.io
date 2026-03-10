@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume — Martha Wanjiku Kanogo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #111;
+      --border: #1e1e1e;
+      --accent: #e8ff47;
+      --accent2: #ff6b35;
+      --text: #ece9e0;
+      --muted: #666;
+      --white: #fff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: left 0.12s ease, top 0.12s ease;
+      opacity: 0.5;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+    }
+
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 160px 48px 60px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .page-header .left .label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .page-header h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-style: italic;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 0.95;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .dl-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 28px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 3px;
+      transition: background 0.2s, color 0.2s;
+      animation: fadeUp 0.8s 0.3s ease both;
+      display: inline-block;
+    }
+
+    .dl-btn:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    /* RESUME BODY */
+    .resume-body {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 80vh;
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--border);
+      padding: 60px 36px;
+    }
+
+    .main-col {
+      padding: 60px 48px;
+    }
+
+    /* SIDEBAR SECTIONS */
+    .s-block {
+      margin-bottom: 48px;
+    }
+
+    .s-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .s-block .contact-item {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .s-block .contact-item a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .s-block .contact-item a:hover { opacity: 0.7; }
+
+    .skill-pill {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 3px;
+      margin: 0 4px 6px 0;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* MAIN SECTIONS */
+    .m-section {
+      margin-bottom: 56px;
+    }
+
+    .m-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid #161616;
+      align-items: start;
+    }
+
+    .entry:last-child { border-bottom: none; }
+
+    .entry-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .entry-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .entry-desc {
+      font-size: 0.83rem;
+      color: #888;
+      line-height: 1.7;
+    }
+
+    .entry-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent2);
+      white-space: nowrap;
+      letter-spacing: 0.06em;
+    }
+
+    .entry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .e-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer .f-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--white);
+    }
+
+    footer .f-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    footer .f-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer .f-links a:hover { color: var(--accent); }
+
+    footer .f-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .page-header { padding: 120px 24px 48px; }
+      .resume-body { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 40px 24px; }
+      .main-col { padding: 40px 24px; }
+      .entry { grid-template-columns: 1fr; }
+      footer { padding: 32px 24px; }
+      .nav-links { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">mskanogo</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="resume.html" class="active">Resume</a></li>
+    <li><a href="https://github.com/mskanogo" target="_blank">GitHub ↗</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="left">
+    <p class="label">Curriculum Vitae</p>
+    <h1>Resume</h1>
+  </div>
+  <a href="https://github.com/mskanogo" target="_blank" class="dl-btn">↗ GitHub Profile</a>
+</div>
+
+<div class="resume-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="s-block reveal">
+      <div class="s-label">Contact</div>
+      <div class="contact-item">Kigali, Rwanda</div>
+      <div class="contact-item"><a href="https://github.com/mskanogo" target="_blank">github.com/mskanogo</a></div>
+      <div class="contact-item">African Leadership University</div>
+    </div>
+
+    <div class="s-block reveal">
+      <div class="s-label">Skills</div>
+      <span class="skill-pill">Bash</span>
+      <span class="skill-pill">Python</span>
+      <span class="skill-pill">Linux</span>
+      <span class="skill-pill">Nginx</span>
+      <span class="skill-pill">HAProxy</span>
+      <span class="skill-pill">HTML</span>
+      <span class="skill-pill">CSS</span>
+      <span class="skill-pill">JavaScript</span>
+      <span class="skill-pill">Git</span>
+      <span class="skill-pill">DevOps</span>
+      <span class="skill-pill">DNS</span>
+      <span class="skill-pill">Ubuntu</span>
+    </div>
+
+    <div class="s-block reveal">
+      <div class="s-label">Languages</div>
+      <div class="contact-item">English — Fluent</div>
+      <div class="contact-item">Swahili — Native</div>
+    </div>
+
+    <div class="s-block reveal">
+      <div class="s-label">Interests</div>
+      <div class="contact-item">Open Source</div>
+      <div class="contact-item">Infrastructure Automation</div>
+      <div class="contact-item">Frontend Design</div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-col">
+
+    <div class="m-section reveal">
+      <div class="m-label">Profile</div>
+      <p style="font-size:0.92rem; color:#999; line-height:1.85;">
+        Software Engineering student at African Leadership University with a passion for building reliable systems. Experienced in Linux server administration, Bash automation, frontend development, and web infrastructure. Actively seeking internships and open-source collaboration opportunities.
+      </p>
+    </div>
+
+    <div class="m-section reveal">
+      <div class="m-label">Education</div>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">African Leadership University</div>
+          <div class="entry-sub">BSc Software Engineering (BSE)</div>
+          <div class="entry-desc">Studying core software engineering principles including systems programming, web development, algorithms, and DevOps practices.</div>
+        </div>
+        <div class="entry-date">2025 → 2029</div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">Riara Springs Girls High School</div>
+          <div class="entry-sub">Kenya Certificate of Secondary Education</div>
+        </div>
+        <div class="entry-date">High School</div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">Loreto Convent Valley Road</div>
+          <div class="entry-sub">Primary Education — Nairobi, Kenya</div>
+        </div>
+        <div class="entry-date">Primary</div>
+      </div>
+    </div>
+
+    <div class="m-section reveal">
+      <div class="m-label">Projects</div>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">Student Finance Tracker</div>
+          <div class="entry-sub">Personal Project</div>
+          <div class="entry-desc">Web app for students to track income, expenses, and savings goals with data visualizations and a clean interface.</div>
+          <div class="entry-tags">
+            <span class="e-tag">Python</span>
+            <span class="e-tag">JavaScript</span>
+            <span class="e-tag">HTML/CSS</span>
+          </div>
+        </div>
+        <div class="entry-date">2024</div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">Study Reminder App</div>
+          <div class="entry-sub">Personal Project</div>
+          <div class="entry-desc">Productivity app with smart reminders and progress tracking to help students manage their study schedules.</div>
+          <div class="entry-tags">
+            <span class="e-tag">Python</span>
+            <span class="e-tag">Bash</span>
+            <span class="e-tag">JavaScript</span>
+          </div>
+        </div>
+        <div class="entry-date">2024</div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <div class="entry-title">Load Balancer Infrastructure</div>
+          <div class="entry-sub">ALU DevOps Project</div>
+          <div class="entry-desc">Configured redundant Nginx web server stack behind HAProxy with round-robin load balancing. Automated server provisioning using Bash scripts.</div>
+          <div class="entry-tags">
+            <span class="e-tag">Bash</span>
+            <span class="e-tag">Nginx</span>
+            <span class="e-tag">HAProxy</span>
+            <span class="e-tag">Linux</span>
+          </div>
+        </div>
+        <div class="entry-date">2025</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <span class="f-name">Martha Wanjiku Kanogo</span>
+  <div class="f-links">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="resume.html">Resume</a>
+    <a href="https://github.com/mskanogo" target="_blank">GitHub</a>
+  </div>
+  <span class="f-copy">© 2025 mskanogo</span>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.05 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
