@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Martha Stacey Wanjiku Kanogo — Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #141414;
+      --border: #222;
+      --accent: #c8f135;
+      --accent2: #f1c135;
+      --text: #e8e8e0;
+      --muted: #888;
+      --tag-bg: #1a1a1a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated noise grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 32px 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HEADER ── */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 48px;
+      margin-bottom: 56px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .name-block h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.05;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .name-block h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .name-block .title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .contact-block a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .contact-block a:hover { opacity: 0.7; }
+
+    .tagline {
+      margin-top: 28px;
+      font-size: 1.05rem;
+      color: #aaa;
+      max-width: 580px;
+      font-weight: 300;
+      border-left: 2px solid var(--accent);
+      padding-left: 16px;
+    }
+
+    /* ── SECTION ── */
+    section {
+      margin-bottom: 52px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    section:nth-child(2) { animation-delay: 0.1s; }
+    section:nth-child(3) { animation-delay: 0.2s; }
+    section:nth-child(4) { animation-delay: 0.3s; }
+    section:nth-child(5) { animation-delay: 0.4s; }
+    section:nth-child(6) { animation-delay: 0.5s; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── SKILL GRID ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .skill-card .skill-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .skill-card .skill-cat {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── PROJECT CARDS ── */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .project-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .project-card p {
+      font-size: 0.88rem;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    .project-card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .project-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      align-self: start;
+      border: 1px solid var(--accent);
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .project-link:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .edu-item:last-child { border-bottom: none; }
+
+    .edu-item .school {
+      font-weight: 500;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .edu-item .degree {
+      font-size: 0.83rem;
+      color: #aaa;
+      margin-top: 3px;
+    }
+
+    .edu-item .year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent2);
+      white-space: nowrap;
+    }
+
+    /* ── ABOUT ── */
+    .about-text {
+      font-size: 0.95rem;
+      color: #bbb;
+      line-height: 1.8;
+      max-width: 660px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+
+    .footer-accent {
+      color: var(--accent);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .page { padding: 40px 20px 80px; }
+      .header-top { flex-direction: column; }
+      .contact-block { align-items: flex-start; }
+      .project-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="name-block">
+        <h1>Martha Stacey<br/><em>Wanjiku Kanogo</em></h1>
+        <p class="title">Software &amp; DevOps Engineer</p>
+      </div>
+      <div class="contact-block">
+        <span>Kigali, Rwanda</span>
+        <a href="https://github.com/mskanogo" target="_blank">github.com/mskanogo</a>
+        <span>African Leadership University</span>
+      </div>
+    </div>
+    <p class="tagline">
+      BSE student building reliable systems — from clean frontends to automated infrastructure.
+      Passionate about DevOps, open-source, and software that actually works.
+    </p>
+  </header>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-name">Bash / Shell</div>
+        <div class="skill-cat">Scripting</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Python</div>
+        <div class="skill-cat">Programming</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Linux</div>
+        <div class="skill-cat">Systems</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Nginx / HAProxy</div>
+        <div class="skill-cat">Web Servers</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">HTML &amp; CSS</div>
+        <div class="skill-cat">Frontend</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-cat">Frontend</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Git / GitHub</div>
+        <div class="skill-cat">Version Control</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">DNS &amp; Load Balancing</div>
+        <div class="skill-cat">Infrastructure</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section>
+    <div class="section-label">Projects</div>
+
+    <div class="project-card">
+      <div>
+        <h3>Student Finance Tracker</h3>
+        <p>A personal finance web app built for students to track income, expenses, and savings goals. Features clean data visualizations and a simple budgeting interface designed for low-data environments.</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML/CSS</span>
+        </div>
+      </div>
+      <a class="project-link" href="https://github.com/mskanogo" target="_blank">↗ GitHub</a>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <h3>Study Reminder App</h3>
+        <p>A productivity app that helps students schedule and track study sessions with smart reminders and progress tracking. Built with a focus on simplicity and offline-first functionality.</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Bash</span>
+          <span class="tag">JavaScript</span>
+        </div>
+      </div>
+      <a class="project-link" href="https://github.com/mskanogo" target="_blank">↗ GitHub</a>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <h3>Web Infrastructure — Load Balancer</h3>
+        <p>Configured a redundant Nginx web server stack behind an HAProxy load balancer using round-robin distribution. Wrote automated Bash scripts to provision fresh Ubuntu servers with custom HTTP headers.</p>
+        <div class="tags">
+          <span class="tag">Bash</span>
+          <span class="tag">Nginx</span>
+          <span class="tag">HAProxy</span>
+          <span class="tag">Linux</span>
+          <span class="tag">DevOps</span>
+        </div>
+      </div>
+      <a class="project-link" href="https://github.com/mskanogo" target="_blank">↗ GitHub</a>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section>
+    <div class="section-label">Education</div>
+
+    <div class="edu-item">
+      <div>
+        <div class="school">African Leadership University</div>
+        <div class="degree">BSc Software Engineering (BSE)</div>
+      </div>
+      <div class="year">2025 → 2028</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="school">Riara Springs Girls High School</div>
+        <div class="degree">Kenya Certificate of Secondary Education (KCSE)</div>
+      </div>
+      <div class="year">High School</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="school">Loreto Convent Valley Road</div>
+        <div class="degree">Primary Education</div>
+      </div>
+      <div class="year">Primary</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="section-label">About</div>
+    <p class="about-text">
+      I'm Martha — a software engineering student at African Leadership University in Kigali, Rwanda.
+      I love building things that solve real problems: from frontend interfaces to the infrastructure
+      running underneath them. My DevOps work has given me a solid foundation in Linux systems,
+      automation, and server configuration. I'm always learning, always shipping.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Martha Stacey Wanjiku Kanogo</span>
+    <span><span class="footer-accent">Open to</span> internships &amp; collaborations</span>
+    <a href="https://github.com/mskanogo" target="_blank" style="color: var(--accent); text-decoration:none;">github.com/mskanogo</a>
+  </footer>
+
+</div>
+</body>
+</html>
